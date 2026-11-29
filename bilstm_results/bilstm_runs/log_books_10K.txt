@@ -1,0 +1,65 @@
+Namespace(domain='books', num_samples=10000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, neg_per_pos=3, threshold=0.5, dropout=0.3)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 7000 reviews, 485 spoilers (6.9%)
+val : 1500 reviews, 104 spoilers (6.9%)
+test : 1500 reviews, 104 spoilers (6.9%)
+              count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                   
+0            6515.0  211.557943  250.245060   5.0   46.0  117.0  285.0  2309.0
+1             485.0  430.863918  357.070684  27.0  191.0  319.0  558.0  2272.0
+truncated : 18.2%
+vocabulary size :  20683
+describe train_fd:  count    7000.000000
+mean      226.752714
+std       264.956455
+min         5.000000
+25%        50.000000
+50%       127.000000
+75%       308.250000
+max      2309.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    1500.000000
+mean      221.559333
+std       250.859105
+min         6.000000
+25%        49.000000
+50%       130.000000
+75%       305.000000
+max      1822.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    1500.000000
+mean      237.315333
+std       270.300359
+min         5.000000
+25%        49.750000
+50%       134.000000
+75%       321.250000
+max      2132.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 2.1%
+Training start
+epoch 1  loss 8867.5  val acc 0.471  val P 0.083  val R 0.663  val F1 0.148  (74 s)
+epoch 2  loss 8303.8  val acc 0.729  val P 0.115  val R 0.433  val F1 0.181  (76 s)
+epoch 3  loss 7250.4  val acc 0.679  val P 0.094  val R 0.423  val F1 0.154  (76 s)
+epoch 4  loss 5976.1  val acc 0.753  val P 0.102  val R 0.327  val F1 0.155  (76 s)
+epoch 5  loss 4290.1  val acc 0.807  val P 0.109  val R 0.250  val F1 0.152  (77 s)
+t=0.3  val F1 0.152  |  TEST acc 0.335  P 0.080  R 0.817  F1 0.146
+t=0.4  val F1 0.164  |  TEST acc 0.551  P 0.091  R 0.606  F1 0.158
+t=0.5  val F1 0.181  |  TEST acc 0.715  P 0.103  R 0.404  F1 0.164
+t=0.6  val F1 0.180  |  TEST acc 0.818  P 0.100  R 0.202  F1 0.133
+t=0.7  val F1 0.129  |  TEST acc 0.890  P 0.133  R 0.106  F1 0.118
+t=0.8  val F1 0.051  |  TEST acc 0.921  P 0.182  R 0.038  F1 0.063
+t=0.9  val F1 0.000  |  TEST acc 0.930  P 0.000  R 0.000  F1 0.000
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.715  P 0.103  R 0.404  F1 0.164
+Total time: 6.5 min (388 s)

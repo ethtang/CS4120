@@ -14,21 +14,6 @@ import argparse
 import random
 from sklearn.metrics import precision_score, recall_score, f1_score, accuracy_score
 
-def _parse_args () :
-    parser = argparse.ArgumentParser (description = "bilstm.py")
-    parser.add_argument('--domain', choices = ["books", "movies"], default = "books", help = "Train on either 'books' or 'movies' review dataset.")
-    parser.add_argument('--num_samples', type = int, default = 100_000)
-    parser.add_argument('--num_epochs', type = int, default = 5, help = "Number of Epochs default is 5 and should require less for troubleshooting.")
-    parser.add_argument('--max_length', type = int, default = 400, help = "Max length of reviews. 400 shouldn't need to be changed.")
-    parser.add_argument('--batch_size', type = int, default = 32, help = "default set to 32")
-    parser.add_argument('--lr', type=float, default=0.001, help='learning rate default = 0.001')
-    parser.add_argument('--neg_per_pos', type = int, default = 3,
-                    help = "Non-spoilers kept per spoiler in the training set. 0 keeps the natural ratio.")
-    parser.add_argument ('--threshold', type = float, default = 0.5)
-    parser.add_argument ('--dropout', type = float, default = 0.3, help = "Dropout rate after embeddings and before the output layer.")
-    args = parser.parse_args ()
-    return args
-
 class Single_Direction_LSTM (nn.Module) :
     def __init__ (self, n_inputs, n_hiddens, Σ = 0.01) :
         super ().__init__ ()
@@ -90,7 +75,22 @@ class Spoiler_Dataset (Dataset) :
     
     def __getitem__ (self, i) :
         return torch.tensor (self.ids [i], dtype = torch.long), torch.tensor (self.labels [i], dtype = torch.float)
-    
+
+def _parse_args () :
+    parser = argparse.ArgumentParser (description = "bilstm.py")
+    parser.add_argument('--domain', choices = ["books", "movies"], default = "books", help = "Train on either 'books' or 'movies' review dataset.")
+    parser.add_argument('--num_samples', type = int, default = 100_000)
+    parser.add_argument('--num_epochs', type = int, default = 5, help = "Number of Epochs default is 5.")
+    parser.add_argument('--max_length', type = int, default = 400, help = "Max length of reviews. 400 shouldn't need to be changed.")
+    parser.add_argument('--batch_size', type = int, default = 64, help = "default set to 64")
+    parser.add_argument('--lr', type=float, default=0.001, help='learning rate default = 0.001')
+    parser.add_argument('--neg_per_pos', type = int, default = 3,
+                    help = "Non-spoilers kept per spoiler in the training set. 0 keeps the natural ratio.")
+    parser.add_argument ('--threshold', type = float, default = 0.5)
+    parser.add_argument ('--dropout', type = float, default = 0.3, help = "Dropout rate after embeddings and before the output layer.")
+    args = parser.parse_args ()
+    return args
+
 def collate (batch) : 
     seqs, labels = zip (*batch)
     lengths = torch.tensor ([len (s) for s in seqs])
