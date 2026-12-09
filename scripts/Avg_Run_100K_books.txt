@@ -1,0 +1,660 @@
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=1)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 87081.7  val acc 0.692  val P 0.115  val R 0.534  val F1 0.189  (771 s)
+epoch 2  loss 83337.9  val acc 0.712  val P 0.113  val R 0.480  val F1 0.183  (767 s)
+epoch 3  loss 77313.4  val acc 0.681  val P 0.118  val R 0.576  val F1 0.196  (775 s)
+epoch 4  loss 66910.1  val acc 0.775  val P 0.139  val R 0.452  val F1 0.213  (779 s)
+epoch 5  loss 55690.3  val acc 0.802  val P 0.147  val R 0.403  val F1 0.215  (776 s)
+t=0.3  val F1 0.195  |  TEST acc 0.696  P 0.118  R 0.542  F1 0.194
+t=0.4  val F1 0.207  |  TEST acc 0.758  P 0.130  R 0.455  F1 0.202
+t=0.5  val F1 0.215  |  TEST acc 0.802  P 0.140  R 0.379  F1 0.205
+t=0.6  val F1 0.218  |  TEST acc 0.840  P 0.158  R 0.318  F1 0.211
+t=0.7  val F1 0.199  |  TEST acc 0.869  P 0.173  R 0.249  F1 0.204
+t=0.8  val F1 0.185  |  TEST acc 0.896  P 0.196  R 0.177  F1 0.186
+t=0.9  val F1 0.128  |  TEST acc 0.919  P 0.245  R 0.100  F1 0.142
+BEST threshold (chosen on val) = 0.6
+TEST  acc 0.840  P 0.158  R 0.318  F1 0.211
+ROC-AUC  val 0.670  test 0.668
+Total time: 66.0 min (3962 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=2)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86741.1  val acc 0.737  val P 0.119  val R 0.453  val F1 0.189  (780 s)
+epoch 2  loss 82304.4  val acc 0.740  val P 0.128  val R 0.494  val F1 0.203  (774 s)
+epoch 3  loss 76380.2  val acc 0.744  val P 0.134  val R 0.512  val F1 0.212  (762 s)
+epoch 4  loss 66246.8  val acc 0.782  val P 0.139  val R 0.428  val F1 0.210  (761 s)
+epoch 5  loss 53799.3  val acc 0.787  val P 0.145  val R 0.443  val F1 0.219  (770 s)
+t=0.3  val F1 0.189  |  TEST acc 0.671  P 0.111  R 0.551  F1 0.184
+t=0.4  val F1 0.199  |  TEST acc 0.737  P 0.123  R 0.476  F1 0.196
+t=0.5  val F1 0.219  |  TEST acc 0.785  P 0.138  R 0.416  F1 0.207
+t=0.6  val F1 0.217  |  TEST acc 0.824  P 0.151  R 0.350  F1 0.211
+t=0.7  val F1 0.217  |  TEST acc 0.855  P 0.166  R 0.285  F1 0.209
+t=0.8  val F1 0.200  |  TEST acc 0.884  P 0.183  R 0.209  F1 0.195
+t=0.9  val F1 0.152  |  TEST acc 0.911  P 0.218  R 0.127  F1 0.160
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.785  P 0.138  R 0.416  F1 0.207
+ROC-AUC  val 0.661  test 0.662
+Total time: 65.7 min (3944 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=3)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86522.4  val acc 0.799  val P 0.134  val R 0.362  val F1 0.196  (769 s)
+epoch 2  loss 81676.0  val acc 0.507  val P 0.094  val R 0.726  val F1 0.166  (765 s)
+epoch 3  loss 74033.2  val acc 0.750  val P 0.139  val R 0.523  val F1 0.220  (764 s)
+epoch 4  loss 63916.4  val acc 0.830  val P 0.165  val R 0.377  val F1 0.230  (763 s)
+epoch 5  loss 52980.7  val acc 0.800  val P 0.138  val R 0.373  val F1 0.201  (764 s)
+t=0.3  val F1 0.206  |  TEST acc 0.707  P 0.124  R 0.553  F1 0.203
+t=0.4  val F1 0.220  |  TEST acc 0.776  P 0.141  R 0.453  F1 0.215
+t=0.5  val F1 0.230  |  TEST acc 0.826  P 0.159  R 0.370  F1 0.223
+t=0.6  val F1 0.226  |  TEST acc 0.863  P 0.176  R 0.281  F1 0.217
+t=0.7  val F1 0.195  |  TEST acc 0.891  P 0.195  R 0.199  F1 0.197
+t=0.8  val F1 0.149  |  TEST acc 0.912  P 0.209  R 0.110  F1 0.144
+t=0.9  val F1 0.060  |  TEST acc 0.927  P 0.220  R 0.031  F1 0.054
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.826  P 0.159  R 0.370  F1 0.223
+ROC-AUC  val 0.680  test 0.679
+Total time: 65.4 min (3921 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=4)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86572.2  val acc 0.745  val P 0.121  val R 0.445  val F1 0.191  (764 s)
+epoch 2  loss 82371.9  val acc 0.739  val P 0.129  val R 0.501  val F1 0.206  (763 s)
+epoch 3  loss 74333.5  val acc 0.702  val P 0.117  val R 0.525  val F1 0.192  (762 s)
+epoch 4  loss 64071.2  val acc 0.676  val P 0.114  val R 0.562  val F1 0.189  (762 s)
+epoch 5  loss 52177.8  val acc 0.781  val P 0.146  val R 0.463  val F1 0.222  (765 s)
+t=0.3  val F1 0.193  |  TEST acc 0.682  P 0.122  R 0.599  F1 0.203
+t=0.4  val F1 0.206  |  TEST acc 0.738  P 0.133  R 0.522  F1 0.212
+t=0.5  val F1 0.222  |  TEST acc 0.783  P 0.147  R 0.460  F1 0.223
+t=0.6  val F1 0.227  |  TEST acc 0.822  P 0.157  R 0.378  F1 0.222
+t=0.7  val F1 0.223  |  TEST acc 0.853  P 0.173  R 0.312  F1 0.223
+t=0.8  val F1 0.208  |  TEST acc 0.884  P 0.188  R 0.219  F1 0.202
+t=0.9  val F1 0.163  |  TEST acc 0.910  P 0.215  R 0.127  F1 0.160
+BEST threshold (chosen on val) = 0.6
+TEST  acc 0.822  P 0.157  R 0.378  F1 0.222
+ROC-AUC  val 0.680  test 0.687
+Total time: 65.2 min (3912 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=5)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86638.7  val acc 0.786  val P 0.134  val R 0.400  val F1 0.201  (764 s)
+epoch 2  loss 81868.7  val acc 0.727  val P 0.122  val R 0.493  val F1 0.196  (760 s)
+epoch 3  loss 75126.5  val acc 0.728  val P 0.126  val R 0.510  val F1 0.202  (759 s)
+epoch 4  loss 65033.0  val acc 0.758  val P 0.137  val R 0.492  val F1 0.215  (760 s)
+epoch 5  loss 52900.2  val acc 0.812  val P 0.153  val R 0.395  val F1 0.221  (761 s)
+t=0.3  val F1 0.196  |  TEST acc 0.715  P 0.123  R 0.523  F1 0.199
+t=0.4  val F1 0.212  |  TEST acc 0.769  P 0.135  R 0.447  F1 0.207
+t=0.5  val F1 0.221  |  TEST acc 0.808  P 0.143  R 0.369  F1 0.206
+t=0.6  val F1 0.224  |  TEST acc 0.841  P 0.152  R 0.296  F1 0.200
+t=0.7  val F1 0.217  |  TEST acc 0.868  P 0.166  R 0.237  F1 0.195
+t=0.8  val F1 0.190  |  TEST acc 0.893  P 0.201  R 0.197  F1 0.199
+t=0.9  val F1 0.138  |  TEST acc 0.915  P 0.231  R 0.111  F1 0.150
+BEST threshold (chosen on val) = 0.6
+TEST  acc 0.841  P 0.152  R 0.296  F1 0.200
+ROC-AUC  val 0.675  test 0.665
+Total time: 65.0 min (3900 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=6)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86250.8  val acc 0.706  val P 0.127  val R 0.576  val F1 0.209  (769 s)
+epoch 2  loss 81166.7  val acc 0.699  val P 0.127  val R 0.590  val F1 0.209  (771 s)
+epoch 3  loss 73150.6  val acc 0.750  val P 0.134  val R 0.496  val F1 0.211  (769 s)
+epoch 4  loss 63944.1  val acc 0.710  val P 0.140  val R 0.645  val F1 0.231  (770 s)
+epoch 5  loss 53644.6  val acc 0.789  val P 0.144  val R 0.432  val F1 0.216  (770 s)
+t=0.3  val F1 0.189  |  TEST acc 0.560  P 0.110  R 0.777  F1 0.192
+t=0.4  val F1 0.210  |  TEST acc 0.652  P 0.127  R 0.705  F1 0.215
+t=0.5  val F1 0.231  |  TEST acc 0.715  P 0.140  R 0.628  F1 0.229
+t=0.6  val F1 0.243  |  TEST acc 0.768  P 0.160  R 0.575  F1 0.250
+t=0.7  val F1 0.252  |  TEST acc 0.811  P 0.179  R 0.502  F1 0.264
+t=0.8  val F1 0.251  |  TEST acc 0.853  P 0.203  R 0.406  F1 0.271
+t=0.9  val F1 0.209  |  TEST acc 0.900  P 0.236  R 0.214  F1 0.224
+BEST threshold (chosen on val) = 0.7
+TEST  acc 0.811  P 0.179  R 0.502  F1 0.264
+ROC-AUC  val 0.728  test 0.736
+Total time: 65.8 min (3947 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=7)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86864.6  val acc 0.661  val P 0.106  val R 0.543  val F1 0.178  (763 s)
+epoch 2  loss 81572.0  val acc 0.764  val P 0.134  val R 0.458  val F1 0.207  (766 s)
+epoch 3  loss 73634.7  val acc 0.791  val P 0.157  val R 0.480  val F1 0.237  (764 s)
+epoch 4  loss 62800.2  val acc 0.800  val P 0.164  val R 0.478  val F1 0.244  (765 s)
+epoch 5  loss 50248.5  val acc 0.833  val P 0.161  val R 0.350  val F1 0.220  (767 s)
+t=0.3  val F1 0.217  |  TEST acc 0.711  P 0.136  R 0.611  F1 0.222
+t=0.4  val F1 0.232  |  TEST acc 0.763  P 0.148  R 0.530  F1 0.232
+t=0.5  val F1 0.244  |  TEST acc 0.803  P 0.164  R 0.470  F1 0.243
+t=0.6  val F1 0.241  |  TEST acc 0.837  P 0.181  R 0.406  F1 0.251
+t=0.7  val F1 0.240  |  TEST acc 0.863  P 0.199  R 0.338  F1 0.250
+t=0.8  val F1 0.218  |  TEST acc 0.890  P 0.222  R 0.252  F1 0.236
+t=0.9  val F1 0.165  |  TEST acc 0.915  P 0.235  R 0.114  F1 0.153
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.803  P 0.164  R 0.470  F1 0.243
+ROC-AUC  val 0.704  test 0.715
+Total time: 65.3 min (3920 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=8)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 87060.6  val acc 0.771  val P 0.126  val R 0.407  val F1 0.193  (766 s)
+epoch 2  loss 82709.4  val acc 0.741  val P 0.124  val R 0.468  val F1 0.196  (764 s)
+epoch 3  loss 76222.4  val acc 0.735  val P 0.130  val R 0.517  val F1 0.208  (763 s)
+epoch 4  loss 66189.6  val acc 0.797  val P 0.143  val R 0.404  val F1 0.211  (763 s)
+epoch 5  loss 54241.1  val acc 0.835  val P 0.156  val R 0.327  val F1 0.211  (765 s)
+t=0.3  val F1 0.182  |  TEST acc 0.616  P 0.103  R 0.613  F1 0.177
+t=0.4  val F1 0.196  |  TEST acc 0.719  P 0.116  R 0.481  F1 0.187
+t=0.5  val F1 0.211  |  TEST acc 0.791  P 0.131  R 0.373  F1 0.194
+t=0.6  val F1 0.222  |  TEST acc 0.843  P 0.150  R 0.287  F1 0.197
+t=0.7  val F1 0.201  |  TEST acc 0.880  P 0.172  R 0.205  F1 0.187
+t=0.8  val F1 0.164  |  TEST acc 0.907  P 0.196  R 0.121  F1 0.149
+t=0.9  val F1 0.059  |  TEST acc 0.927  P 0.252  R 0.041  F1 0.070
+BEST threshold (chosen on val) = 0.6
+TEST  acc 0.843  P 0.150  R 0.287  F1 0.197
+ROC-AUC  val 0.669  test 0.654
+Total time: 65.3 min (3917 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=9)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86255.3  val acc 0.661  val P 0.111  val R 0.573  val F1 0.185  (765 s)
+epoch 2  loss 80771.6  val acc 0.743  val P 0.120  val R 0.447  val F1 0.190  (770 s)
+epoch 3  loss 72409.8  val acc 0.758  val P 0.134  val R 0.476  val F1 0.209  (767 s)
+epoch 4  loss 62033.7  val acc 0.764  val P 0.147  val R 0.519  val F1 0.229  (770 s)
+epoch 5  loss 50616.4  val acc 0.848  val P 0.153  val R 0.276  val F1 0.197  (771 s)
+t=0.3  val F1 0.196  |  TEST acc 0.628  P 0.111  R 0.641  F1 0.189
+t=0.4  val F1 0.211  |  TEST acc 0.702  P 0.124  R 0.565  F1 0.204
+t=0.5  val F1 0.229  |  TEST acc 0.757  P 0.137  R 0.490  F1 0.214
+t=0.6  val F1 0.236  |  TEST acc 0.803  P 0.153  R 0.423  F1 0.224
+t=0.7  val F1 0.241  |  TEST acc 0.842  P 0.168  R 0.342  F1 0.226
+t=0.8  val F1 0.231  |  TEST acc 0.877  P 0.192  R 0.256  F1 0.220
+t=0.9  val F1 0.172  |  TEST acc 0.912  P 0.228  R 0.129  F1 0.165
+BEST threshold (chosen on val) = 0.7
+TEST  acc 0.842  P 0.168  R 0.342  F1 0.226
+ROC-AUC  val 0.694  test 0.690
+Total time: 65.6 min (3936 s)
+Namespace(domain='books', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=10)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_book_reviews_spoiler_features.csv
+df.shape:  (1344717, 2)
+has_spoiler
+0    1255131
+1      89586
+Name: count, dtype: int64
+train : 70000 reviews, 4717 spoilers (6.7%)
+val : 15000 reviews, 1011 spoilers (6.7%)
+test : 15000 reviews, 1011 spoilers (6.7%)
+               count        mean         std  min    25%    50%    75%     max
+has_spoiler                                                                   
+0            65283.0  214.867086  252.280597  5.0   47.0  121.0  291.0  3533.0
+1             4717.0  431.933432  353.648417  9.0  189.0  333.0  562.0  3123.0
+truncated : 18.4%
+vocabulary size :  62024
+describe train_fd:  count    70000.000000
+mean       229.494257
+std        265.977202
+min          5.000000
+25%         51.000000
+50%        132.000000
+75%        314.000000
+max       3533.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       231.912200
+std        267.643318
+min          5.000000
+25%         52.000000
+50%        133.000000
+75%        323.000000
+max       3064.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       229.584400
+std        268.687191
+min          5.000000
+25%         51.000000
+50%        131.000000
+75%        313.250000
+max       3014.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 0.6%
+Training start
+epoch 1  loss 86730.5  val acc 0.764  val P 0.129  val R 0.436  val F1 0.199  (774 s)
+epoch 2  loss 81672.2  val acc 0.691  val P 0.114  val R 0.532  val F1 0.188  (776 s)
+epoch 3  loss 74711.8  val acc 0.669  val P 0.121  val R 0.622  val F1 0.202  (772 s)
+epoch 4  loss 64394.7  val acc 0.774  val P 0.129  val R 0.408  val F1 0.195  (779 s)
+epoch 5  loss 51204.5  val acc 0.770  val P 0.133  val R 0.436  val F1 0.204  (780 s)
+t=0.3  val F1 0.183  |  TEST acc 0.657  P 0.109  R 0.569  F1 0.183
+t=0.4  val F1 0.194  |  TEST acc 0.716  P 0.118  R 0.497  F1 0.191
+t=0.5  val F1 0.204  |  TEST acc 0.764  P 0.129  R 0.433  F1 0.199
+t=0.6  val F1 0.207  |  TEST acc 0.807  P 0.139  R 0.360  F1 0.201
+t=0.7  val F1 0.206  |  TEST acc 0.844  P 0.155  R 0.296  F1 0.203
+t=0.8  val F1 0.195  |  TEST acc 0.878  P 0.182  R 0.231  F1 0.204
+t=0.9  val F1 0.164  |  TEST acc 0.908  P 0.214  R 0.137  F1 0.167
+BEST threshold (chosen on val) = 0.6
+TEST  acc 0.807  P 0.139  R 0.360  F1 0.201
+ROC-AUC  val 0.663  test 0.657
+Total time: 66.3 min (3979 s)

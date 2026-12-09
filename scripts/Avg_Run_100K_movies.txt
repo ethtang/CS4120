@@ -1,0 +1,660 @@
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=1)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69601.2  val acc 0.679  val P 0.396  val R 0.450  val F1 0.422  (780 s)
+epoch 2  loss 66816.1  val acc 0.635  val P 0.373  val R 0.592  val F1 0.457  (778 s)
+epoch 3  loss 62985.7  val acc 0.678  val P 0.406  val R 0.514  val F1 0.454  (775 s)
+epoch 4  loss 57170.9  val acc 0.617  val P 0.367  val R 0.653  val F1 0.470  (774 s)
+epoch 5  loss 49659.1  val acc 0.670  val P 0.398  val R 0.530  val F1 0.455  (775 s)
+t=0.3  val F1 0.444  |  TEST acc 0.431  P 0.298  R 0.876  F1 0.445
+t=0.4  val F1 0.458  |  TEST acc 0.530  P 0.328  R 0.772  F1 0.461
+t=0.5  val F1 0.470  |  TEST acc 0.619  P 0.369  R 0.652  F1 0.471
+t=0.6  val F1 0.467  |  TEST acc 0.684  P 0.413  R 0.512  F1 0.457
+t=0.7  val F1 0.423  |  TEST acc 0.729  P 0.472  R 0.364  F1 0.411
+t=0.8  val F1 0.332  |  TEST acc 0.754  P 0.568  R 0.220  F1 0.317
+t=0.9  val F1 0.217  |  TEST acc 0.758  P 0.724  R 0.114  F1 0.198
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.619  P 0.369  R 0.652  F1 0.471
+ROC-AUC  val 0.684  test 0.678
+Total time: 66.3 min (3976 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=2)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69545.2  val acc 0.658  val P 0.376  val R 0.481  val F1 0.422  (782 s)
+epoch 2  loss 66660.6  val acc 0.696  val P 0.420  val R 0.438  val F1 0.428  (783 s)
+epoch 3  loss 63071.6  val acc 0.654  val P 0.388  val R 0.578  val F1 0.464  (775 s)
+epoch 4  loss 57303.2  val acc 0.694  val P 0.426  val R 0.510  val F1 0.464  (774 s)
+epoch 5  loss 49944.4  val acc 0.667  val P 0.397  val R 0.539  val F1 0.457  (772 s)
+t=0.3  val F1 0.439  |  TEST acc 0.409  P 0.292  R 0.892  F1 0.439
+t=0.4  val F1 0.460  |  TEST acc 0.548  P 0.333  R 0.735  F1 0.458
+t=0.5  val F1 0.464  |  TEST acc 0.655  P 0.389  R 0.572  F1 0.463
+t=0.6  val F1 0.439  |  TEST acc 0.717  P 0.452  R 0.414  F1 0.432
+t=0.7  val F1 0.364  |  TEST acc 0.752  P 0.549  R 0.262  F1 0.355
+t=0.8  val F1 0.251  |  TEST acc 0.757  P 0.657  R 0.138  F1 0.229
+t=0.9  val F1 0.164  |  TEST acc 0.757  P 0.849  R 0.079  F1 0.145
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.655  P 0.389  R 0.572  F1 0.463
+ROC-AUC  val 0.676  test 0.674
+Total time: 66.4 min (3982 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=3)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69662.3  val acc 0.657  val P 0.374  val R 0.475  val F1 0.418  (768 s)
+epoch 2  loss 67144.2  val acc 0.699  val P 0.420  val R 0.421  val F1 0.420  (769 s)
+epoch 3  loss 63854.5  val acc 0.672  val P 0.396  val R 0.501  val F1 0.442  (766 s)
+epoch 4  loss 59095.9  val acc 0.607  val P 0.355  val R 0.630  val F1 0.454  (767 s)
+epoch 5  loss 51848.1  val acc 0.652  val P 0.387  val R 0.579  val F1 0.464  (766 s)
+t=0.3  val F1 0.451  |  TEST acc 0.508  P 0.319  R 0.787  F1 0.454
+t=0.4  val F1 0.459  |  TEST acc 0.590  P 0.352  R 0.687  F1 0.465
+t=0.5  val F1 0.464  |  TEST acc 0.652  P 0.387  R 0.582  F1 0.465
+t=0.6  val F1 0.453  |  TEST acc 0.695  P 0.423  R 0.481  F1 0.450
+t=0.7  val F1 0.422  |  TEST acc 0.730  P 0.476  R 0.376  F1 0.420
+t=0.8  val F1 0.364  |  TEST acc 0.751  P 0.542  R 0.261  F1 0.352
+t=0.9  val F1 0.245  |  TEST acc 0.759  P 0.670  R 0.143  F1 0.236
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.652  P 0.387  R 0.582  F1 0.465
+ROC-AUC  val 0.673  test 0.676
+Total time: 65.6 min (3933 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=4)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69762.4  val acc 0.692  val P 0.408  val R 0.407  val F1 0.407  (768 s)
+epoch 2  loss 67049.2  val acc 0.559  val P 0.338  val R 0.724  val F1 0.460  (764 s)
+epoch 3  loss 63570.0  val acc 0.721  val P 0.464  val R 0.465  val F1 0.464  (764 s)
+epoch 4  loss 56839.9  val acc 0.723  val P 0.469  val R 0.486  val F1 0.477  (763 s)
+epoch 5  loss 49185.0  val acc 0.706  val P 0.446  val R 0.543  val F1 0.490  (764 s)
+t=0.3  val F1 0.490  |  TEST acc 0.606  P 0.372  R 0.748  F1 0.497
+t=0.4  val F1 0.498  |  TEST acc 0.662  P 0.405  R 0.637  F1 0.495
+t=0.5  val F1 0.490  |  TEST acc 0.703  P 0.442  R 0.541  F1 0.487
+t=0.6  val F1 0.469  |  TEST acc 0.731  P 0.481  R 0.450  F1 0.465
+t=0.7  val F1 0.426  |  TEST acc 0.749  P 0.525  R 0.355  F1 0.424
+t=0.8  val F1 0.363  |  TEST acc 0.760  P 0.588  R 0.258  F1 0.359
+t=0.9  val F1 0.249  |  TEST acc 0.760  P 0.683  R 0.142  F1 0.236
+BEST threshold (chosen on val) = 0.4
+TEST  acc 0.662  P 0.405  R 0.637  F1 0.495
+ROC-AUC  val 0.714  test 0.715
+Total time: 65.3 min (3919 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=5)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69616.5  val acc 0.686  val P 0.400  val R 0.413  val F1 0.407  (773 s)
+epoch 2  loss 67165.8  val acc 0.650  val P 0.374  val R 0.514  val F1 0.433  (771 s)
+epoch 3  loss 64324.8  val acc 0.575  val P 0.346  val R 0.713  val F1 0.466  (778 s)
+epoch 4  loss 58695.6  val acc 0.584  val P 0.345  val R 0.670  val F1 0.455  (777 s)
+epoch 5  loss 51427.7  val acc 0.619  val P 0.365  val R 0.627  val F1 0.461  (780 s)
+t=0.3  val F1 0.430  |  TEST acc 0.347  P 0.278  R 0.950  F1 0.431
+t=0.4  val F1 0.458  |  TEST acc 0.478  P 0.313  R 0.841  F1 0.456
+t=0.5  val F1 0.466  |  TEST acc 0.581  P 0.351  R 0.720  F1 0.472
+t=0.6  val F1 0.448  |  TEST acc 0.665  P 0.395  R 0.544  F1 0.458
+t=0.7  val F1 0.389  |  TEST acc 0.724  P 0.457  R 0.333  F1 0.385
+t=0.8  val F1 0.260  |  TEST acc 0.748  P 0.550  R 0.169  F1 0.259
+t=0.9  val F1 0.111  |  TEST acc 0.752  P 0.811  R 0.058  F1 0.109
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.581  P 0.351  R 0.720  F1 0.472
+ROC-AUC  val 0.673  test 0.675
+Total time: 66.2 min (3972 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=6)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69927.6  val acc 0.652  val P 0.369  val R 0.474  val F1 0.415  (751 s)
+epoch 2  loss 67279.8  val acc 0.619  val P 0.359  val R 0.594  val F1 0.448  (759 s)
+epoch 3  loss 63793.5  val acc 0.683  val P 0.415  val R 0.541  val F1 0.470  (763 s)
+epoch 4  loss 58263.2  val acc 0.678  val P 0.408  val R 0.527  val F1 0.460  (769 s)
+epoch 5  loss 51905.0  val acc 0.683  val P 0.420  val R 0.580  val F1 0.487  (771 s)
+t=0.3  val F1 0.462  |  TEST acc 0.532  P 0.329  R 0.765  F1 0.460
+t=0.4  val F1 0.482  |  TEST acc 0.613  P 0.366  R 0.663  F1 0.471
+t=0.5  val F1 0.487  |  TEST acc 0.671  P 0.406  R 0.571  F1 0.474
+t=0.6  val F1 0.474  |  TEST acc 0.711  P 0.448  R 0.474  F1 0.460
+t=0.7  val F1 0.443  |  TEST acc 0.741  P 0.503  R 0.376  F1 0.430
+t=0.8  val F1 0.372  |  TEST acc 0.758  P 0.575  R 0.267  F1 0.365
+t=0.9  val F1 0.242  |  TEST acc 0.758  P 0.670  R 0.137  F1 0.227
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.671  P 0.406  R 0.571  F1 0.474
+ROC-AUC  val 0.691  test 0.684
+Total time: 65.2 min (3909 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=7)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69989.8  val acc 0.692  val P 0.423  val R 0.500  val F1 0.458  (779 s)
+epoch 2  loss 62920.4  val acc 0.715  val P 0.461  val R 0.578  val F1 0.513  (775 s)
+epoch 3  loss 56687.2  val acc 0.691  val P 0.437  val R 0.657  val F1 0.525  (779 s)
+epoch 4  loss 49249.7  val acc 0.711  val P 0.456  val R 0.565  val F1 0.504  (777 s)
+epoch 5  loss 39809.6  val acc 0.728  val P 0.477  val R 0.490  val F1 0.483  (774 s)
+t=0.3  val F1 0.502  |  TEST acc 0.583  P 0.366  R 0.826  F1 0.507
+t=0.4  val F1 0.519  |  TEST acc 0.646  P 0.402  R 0.744  F1 0.522
+t=0.5  val F1 0.525  |  TEST acc 0.688  P 0.434  R 0.659  F1 0.523
+t=0.6  val F1 0.514  |  TEST acc 0.724  P 0.474  R 0.570  F1 0.518
+t=0.7  val F1 0.499  |  TEST acc 0.751  P 0.523  R 0.464  F1 0.492
+t=0.8  val F1 0.432  |  TEST acc 0.769  P 0.600  R 0.330  F1 0.426
+t=0.9  val F1 0.258  |  TEST acc 0.760  P 0.705  R 0.135  F1 0.227
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.688  P 0.434  R 0.659  F1 0.523
+ROC-AUC  val 0.745  test 0.747
+Total time: 66.3 min (3977 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=8)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69787.4  val acc 0.676  val P 0.393  val R 0.454  val F1 0.422  (777 s)
+epoch 2  loss 66767.7  val acc 0.527  val P 0.317  val R 0.708  val F1 0.438  (771 s)
+epoch 3  loss 62807.9  val acc 0.630  val P 0.364  val R 0.566  val F1 0.443  (768 s)
+epoch 4  loss 56750.3  val acc 0.645  val P 0.387  val R 0.623  val F1 0.477  (773 s)
+epoch 5  loss 49234.4  val acc 0.683  val P 0.409  val R 0.498  val F1 0.449  (780 s)
+t=0.3  val F1 0.458  |  TEST acc 0.497  P 0.318  R 0.818  F1 0.458
+t=0.4  val F1 0.474  |  TEST acc 0.579  P 0.351  R 0.726  F1 0.473
+t=0.5  val F1 0.477  |  TEST acc 0.645  P 0.387  R 0.632  F1 0.480
+t=0.6  val F1 0.474  |  TEST acc 0.691  P 0.424  R 0.529  F1 0.471
+t=0.7  val F1 0.443  |  TEST acc 0.730  P 0.479  R 0.419  F1 0.447
+t=0.8  val F1 0.376  |  TEST acc 0.751  P 0.541  R 0.283  F1 0.372
+t=0.9  val F1 0.256  |  TEST acc 0.759  P 0.674  R 0.142  F1 0.234
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.645  P 0.387  R 0.632  F1 0.480
+ROC-AUC  val 0.687  test 0.691
+Total time: 66.0 min (3962 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=9)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69829.1  val acc 0.655  val P 0.374  val R 0.484  val F1 0.422  (780 s)
+epoch 2  loss 67511.8  val acc 0.647  val P 0.371  val R 0.513  val F1 0.431  (771 s)
+epoch 3  loss 63480.8  val acc 0.623  val P 0.361  val R 0.586  val F1 0.447  (768 s)
+epoch 4  loss 58107.7  val acc 0.681  val P 0.403  val R 0.471  val F1 0.434  (767 s)
+epoch 5  loss 51090.4  val acc 0.673  val P 0.402  val R 0.526  val F1 0.456  (764 s)
+t=0.3  val F1 0.446  |  TEST acc 0.521  P 0.319  R 0.743  F1 0.446
+t=0.4  val F1 0.456  |  TEST acc 0.600  P 0.351  R 0.635  F1 0.452
+t=0.5  val F1 0.456  |  TEST acc 0.664  P 0.390  R 0.520  F1 0.446
+t=0.6  val F1 0.443  |  TEST acc 0.712  P 0.443  R 0.421  F1 0.431
+t=0.7  val F1 0.396  |  TEST acc 0.740  P 0.501  R 0.315  F1 0.387
+t=0.8  val F1 0.325  |  TEST acc 0.754  P 0.572  R 0.213  F1 0.311
+t=0.9  val F1 0.224  |  TEST acc 0.757  P 0.678  R 0.121  F1 0.206
+BEST threshold (chosen on val) = 0.4
+TEST  acc 0.600  P 0.351  R 0.635  F1 0.452
+ROC-AUC  val 0.665  test 0.659
+Total time: 65.7 min (3944 s)
+Namespace(domain='movies', num_samples=100000, num_epochs=5, max_length=400, batch_size=64, lr=0.001, threshold=0.5, dropout=0.3, seed=10)
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /Users/michaelhernandez/nltk_data...
+[nltk_data]   Package punkt_tab is already up-to-date!
+Data path:  /Users/michaelhernandez/Documents/CS4120/CS4120/dataset/df_movie_reviews_spoiler_features.csv
+df.shape:  (573259, 2)
+has_spoiler
+0    422484
+1    150775
+Name: count, dtype: int64
+train : 70000 reviews, 18199 spoilers (26.0%)
+val : 15000 reviews, 3900 spoilers (26.0%)
+test : 15000 reviews, 3899 spoilers (26.0%)
+               count        mean         std   min    25%    50%    75%     max
+has_spoiler                                                                    
+0            51801.0  264.775564  202.390582   9.0  141.0  194.0  318.0  2711.0
+1            18199.0  385.055937  258.231287  24.0  191.0  299.0  499.0  1844.0
+truncated : 21.8%
+vocabulary size :  85071
+describe train_fd:  count    70000.000000
+mean       296.046743
+std        224.570172
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        366.000000
+max       2711.000000
+Name: tokens, dtype: float64
+
+describe val_df:  count    15000.000000
+mean       298.478333
+std        224.104315
+min          7.000000
+25%        150.000000
+50%        218.000000
+75%        374.000000
+max       1762.000000
+Name: tokens, dtype: float64
+
+describe test_df:  count    15000.000000
+mean       294.678400
+std        221.805795
+min          9.000000
+25%        149.000000
+50%        215.000000
+75%        369.000000
+max       2027.000000
+Name: tokens, dtype: float64
+Percentage of unknown words in validation : 1.0%
+Training start
+epoch 1  loss 69819.1  val acc 0.647  val P 0.368  val R 0.502  val F1 0.425  (768 s)
+epoch 2  loss 66994.2  val acc 0.613  val P 0.360  val R 0.632  val F1 0.459  (768 s)
+epoch 3  loss 63422.8  val acc 0.714  val P 0.452  val R 0.474  val F1 0.463  (760 s)
+epoch 4  loss 58426.7  val acc 0.643  val P 0.387  val R 0.634  val F1 0.480  (753 s)
+epoch 5  loss 51921.0  val acc 0.678  val P 0.402  val R 0.489  val F1 0.441  (755 s)
+t=0.3  val F1 0.444  |  TEST acc 0.427  P 0.296  R 0.875  F1 0.443
+t=0.4  val F1 0.472  |  TEST acc 0.545  P 0.335  R 0.760  F1 0.465
+t=0.5  val F1 0.480  |  TEST acc 0.637  P 0.380  R 0.630  F1 0.474
+t=0.6  val F1 0.467  |  TEST acc 0.705  P 0.440  R 0.491  F1 0.464
+t=0.7  val F1 0.409  |  TEST acc 0.742  P 0.507  R 0.342  F1 0.408
+t=0.8  val F1 0.304  |  TEST acc 0.758  P 0.608  R 0.194  F1 0.294
+t=0.9  val F1 0.199  |  TEST acc 0.758  P 0.774  R 0.100  F1 0.176
+BEST threshold (chosen on val) = 0.5
+TEST  acc 0.637  P 0.380  R 0.630  F1 0.474
+ROC-AUC  val 0.690  test 0.685
+Total time: 65.0 min (3898 s)
