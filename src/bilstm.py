@@ -160,7 +160,7 @@ else :
     review_path = MOVIE_PATH
 
 nltk.download ("punkt_tab")
-DATA_PATH = Path (__file__).resolve ().parent.parent / "dataset" / review_path
+DATA_PATH = Path (__file__).resolve ().parent.parent / "data" / review_path
 print ("Data path: ", DATA_PATH)
 df = pd.read_csv (DATA_PATH)
 
