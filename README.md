@@ -30,6 +30,11 @@ Files required:
 **Step 6**
 The cleaned dataset files should be placed in the "data" directory before attempting to run logistic_regression.ipynb or bilstm.py.
 
+**Logistic Regression:**
+Navigate to logistic_regression.ipynb file
+Click "Run All" button at top of file
+When prompted, select your virtual environment kernel
+
 **Run BiLSTM**
 While in directory: (venv) /home/<username>/CS4120
 Run command: python bilstm.py
@@ -39,11 +44,26 @@ A single run with default hyperparameters will take over an hour depending on yo
 
 For information about command line arguments run command: python bilstm.py --help
 
-**Logistic Regression:**
-Navigate to logistic_regression.ipynb file
-Click "Run All" button at top of file
-When prompted, select your virtual environment kernel
+**Run RoBERTa**
+Was unable to run RoBERTa on Mac, so it is trained on Google Cloud. You will need the gcloud CLI installed and a Google Cloud project with billing enabled.
 
-**BERT**
+To set up the gcloud CLI:
+    Install it by following: https://cloud.google.com/sdk/docs/install
+    Log in: gcloud auth login
+    Select your project: gcloud config set project <project-id>
+    Enable billing for the project at: https://console.cloud.google.com/billing
+    Check everything is ready: ./roberta_train.sh preflight
 
+The raw dataset files must be placed in the "data" directory:
+    IMDB_reviews.json
+    goodreads_reviews_spoiler.json.gz
 
+While in directory: (venv) /home/<username>/CS4120
+Run command: ./roberta_train.sh all full
+Observe terminal output
+
+A full run takes about 2 hours, it's recommended to do a quick test run first: ./roberta_train.sh all test
+
+The trained model is saved to runs/full/final. The VM shuts itself down after training, to stop it manually run command: ./roberta_train.sh stop
+
+To score the trained model on the test set run command: python predict_roberta.py full

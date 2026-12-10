@@ -10,3 +10,8 @@ IMDB_movie_details.json
 IMDB_reviews.json
 movie_X_tfidf.npz
 tfidf_vectorizer.joblib
+# RoBERTa: model checkpoints (~500 MB each) are fetched into runs/ by roberta_train.sh
+runs/
+.gcp_zone
+goodreads_reviews_spoiler.json.gz
+__pycache__/
